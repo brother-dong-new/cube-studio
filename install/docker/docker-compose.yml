@@ -9,7 +9,7 @@ services:
       - "6379:6379"
 
 #  mysql:
-#    image: mysql:8.0.32
+#    image: mariadb:10.9
 #    restart: unless-stopped
 #    environment:
 #      MYSQL_ROOT_PASSWORD: admin
@@ -19,9 +19,8 @@ services:
 #      - "3306:3306"
 #    volumes:
 #      - ./data/mysql:/var/lib/mysql
-#      - ./docker-add-file/mysqld.cnf:/etc/mysql/mysql.conf.d/mysqld.cnf
 #    healthcheck:
-#      test: "/usr/bin/mysql --user=root --password=admin --execute \"SHOW DATABASES;\""
+#      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-padmin"]
 #      timeout: 45s
 #      interval: 10s
 #      retries: 10
@@ -47,7 +46,7 @@ services:
       REDIS_HOST: 'redis'
       REDIS_PORT: '6379'
       REDIS_PASSWORD: admin
-      MYSQL_SERVICE: 'mysql+pymysql://root:admin@host.docker.internal:3306/kubeflow?charset=utf8'
+      MYSQL_SERVICE: 'mysql+pymysql://root@host.docker.internal:3306/kubeflow?charset=utf8'
       ENVIRONMENT: DEV
     depends_on:
       - redis
@@ -73,7 +72,7 @@ services:
 #      REDIS_HOST: 'redis'
 #      REDIS_PORT: '6379'
 #      REDIS_PASSWORD: admin
-#      MYSQL_SERVICE: 'mysql+pymysql://root:admin@host.docker.internal:3306/kubeflow?charset=utf8'
+#      MYSQL_SERVICE: 'mysql+pymysql://root@host.docker.internal:3306/kubeflow?charset=utf8'
 #      ENVIRONMENT: DEV
 #    depends_on:
 #      - redis
@@ -94,7 +93,7 @@ services:
 #      REDIS_HOST: 'redis'
 #      REDIS_PORT: '6379'
 #      REDIS_PASSWORD: admin
-#      MYSQL_SERVICE: 'mysql+pymysql://root:admin@host.docker.internal:3306/kubeflow?charset=utf8'
+#      MYSQL_SERVICE: 'mysql+pymysql://root@host.docker.internal:3306/kubeflow?charset=utf8'
 #      ENVIRONMENT: DEV
 #    depends_on:
 #      - redis
@@ -114,7 +113,7 @@ services:
 #      REDIS_HOST: 'redis'
 #      REDIS_PORT: '6379'
 #      REDIS_PASSWORD: admin
-#      MYSQL_SERVICE: 'mysql+pymysql://root:admin@host.docker.internal:3306/kubeflow?charset=utf8'
+#      MYSQL_SERVICE: 'mysql+pymysql://root@host.docker.internal:3306/kubeflow?charset=utf8'
 #      ENVIRONMENT: DEV
 #    volumes:
 #      - ../../myapp/:/home/myapp/myapp/

@@ -380,9 +380,17 @@ def get_env_variable(var_name, default=None):
 ENVIRONMENT=get_env_variable('ENVIRONMENT','DEV').lower()
 
 # 数据库链接相关配置
-SQLALCHEMY_POOL_SIZE = 300
-SQLALCHEMY_POOL_RECYCLE = 300  # 超时重连， 必须小于数据库的超时终端时间
-SQLALCHEMY_MAX_OVERFLOW = 800
+# 检查是否是SQLite数据库，如果是则禁用连接池
+SQLALCHEMY_DATABASE_URI = os.getenv('MYSQL_SERVICE','')
+if SQLALCHEMY_DATABASE_URI and 'sqlite' in SQLALCHEMY_DATABASE_URI:
+    # SQLite不支持连接池
+    SQLALCHEMY_POOL_SIZE = None
+    SQLALCHEMY_POOL_RECYCLE = None
+    SQLALCHEMY_MAX_OVERFLOW = None
+else:
+    SQLALCHEMY_POOL_SIZE = 300
+    SQLALCHEMY_POOL_RECYCLE = 300  # 超时重连， 必须小于数据库的超时终端时间
+    SQLALCHEMY_MAX_OVERFLOW = 800
 SQLALCHEMY_TRACK_MODIFICATIONS=False
 
 
@@ -392,8 +400,7 @@ REDIS_HOST = os.getenv('REDIS_HOST', '127.0.0.1')
 REDIS_PORT = os.getenv('REDIS_PORT', '6379')
 SOCKETIO_MESSAGE_QUEUE = 'redis://:%s@%s:%s/2'%(REDIS_PASSWORD,REDIS_HOST,str(REDIS_PORT)) if REDIS_PASSWORD else 'redis://%s:%s/2'%(REDIS_HOST,str(REDIS_PORT))
 
-# 数据库配置地址
-SQLALCHEMY_DATABASE_URI = os.getenv('MYSQL_SERVICE','')
+# 数据库配置地址已在上面定义
 
 SQLALCHEMY_BINDS = {}
 from celery.schedules import crontab
